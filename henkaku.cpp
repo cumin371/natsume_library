@@ -167,7 +167,6 @@ struct comb{
 };
 /*
 仕様、この偏角ソート関数は、12時から時計回りにソートしてます(Y軸（Y>0）は最後に来ます)
-個人用なので壊れてるかもしれません
 */
 bool henkaku_hikaku(array<ll,2> a,array<ll,2> b){
     auto pos4= [&](ll x,ll y){
@@ -207,47 +206,9 @@ bool henkaku_hikaku(array<ll,2> a,array<ll,2> b){
     }
     return false;
 }
-bool henkaku_hikaku2(array<ll,2> a,array<ll,2> b){//頂点
-    auto pos4= [&](ll x,ll y){
-        if(x==0&&y==0){
-            return 5;
-        }
-        if(x>0&&y>=0){
-            return 0;
-        }
-        if(y<0&&x>=0){
-            return 1;
-        }
-        if(x<0&&y<=0){
-            return 2;
-        }
-        if(y>0&&x<=0){
-            return 3;
-        }
-        return -1;
-    };
-    ll apos=pos4(a[0],a[1]),bpos=pos4(b[0],b[1]);
-    if(apos==bpos && apos!=5){
-        if(apos==0){
-            return a[1]*b[0]>=b[1]*a[0];
-        }
-        if(apos==1){
-            return a[0]*b[1]<=b[0]*a[1];
-        }
-        if(apos==2){
-            return a[1]*b[0]>=b[1]*a[0];
-        }
-        if(apos==3){
-            return a[0]*b[1]<=b[0]*a[1];
-        }
-    }else{
-        return apos<bpos;
-    }
-    return false;
-}
-ll henkaku_lower_bound(vector<array<ll,2>> seq,array<ll,2> point){
+ll henkaku_lower_bound(vector<array<ll,2>>& seq,array<ll,2> point){
     ll P=seq.size();
-    ll l=0,r=P;
+    ll l=-1,r=P;
     while(r-l>1){
         ll mid=(l+r)/2;
         if(henkaku_hikaku(seq[mid],point)){
@@ -256,20 +217,20 @@ ll henkaku_lower_bound(vector<array<ll,2>> seq,array<ll,2> point){
             r=mid;
         }
     }
-    return l;
+    return r;
 }
-ll henkaku_upper_bound(vector<array<ll,2>> seq,array<ll,2> point){
+ll henkaku_upper_bound(vector<array<ll,2>>& seq,array<ll,2> point){
     ll P=seq.size();
-    ll l=0,r=P;
+    ll l=-1,r=P;
     while(r-l>1){
         ll mid=(l+r)/2;
-        if(henkaku_hikaku2(seq[mid],point)){
+        if(!henkaku_hikaku(point,seq[mid])){
             l=mid;
         }else{
             r=mid;
         }
     }
-    return l;
+    return r;
 }
 void solve(){
     ll N;cin >> N;
